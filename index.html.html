@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meatologia — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a0a0a;
+    font-family: 'Lato', sans-serif;
+    color: #f5ede0;
+    min-height: 100vh;
+    padding: 30px 20px;
+  }
+
+  .page {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ——— BOARD ——— */
+  .board {
+    background: #7a1a1a;
+    border-radius: 6px;
+    padding: 32px 40px 36px;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    border: 2px solid #9b2525;
+  }
+
+  /* Leather strap hooks */
+  .board::before, .board::after {
+    content: '';
+    position: absolute;
+    top: -18px;
+    width: 28px; height: 28px;
+    background: #8B6914;
+    border-radius: 50%;
+    border: 3px solid #6b4f10;
+  }
+  .board::before { left: 60px; }
+  .board::after  { right: 60px; }
+
+  /* ——— LOGO ——— */
+  .logo {
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .logo-script {
+    font-family: 'Dancing Script', cursive;
+    font-size: 52px;
+    color: #f5ede0;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  /* ——— SECTION HEADER ——— */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-align: center;
+    color: #f5ede0;
+    margin: 18px 0 10px;
+    text-transform: uppercase;
+    position: relative;
+  }
+  .section-title::before,
+  .section-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 28%;
+    height: 1px;
+    background: rgba(245,237,224,0.45);
+  }
+  .section-title::before { left: 0; }
+  .section-title::after  { right: 0; }
+
+  .subtitle-note {
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+    color: rgba(245,237,224,0.65);
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ——— COLUMNS ——— */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+  }
+
+  /* ——— MENU ITEM ——— */
+  .item {
+    margin-bottom: 10px;
+  }
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .item-name {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #f5ede0;
+    letter-spacing: 0.3px;
+  }
+  .item-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(245,237,224,0.3);
+    margin: 0 6px;
+    position: relative;
+    top: -3px;
+  }
+  .item-price {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #f5ede0;
+    white-space: nowrap;
+  }
+  .item-desc {
+    font-size: 11.5px;
+    color: rgba(245,237,224,0.68);
+    margin-top: 2px;
+    line-height: 1.45;
+    font-weight: 300;
+  }
+
+  /* ——— STEAK TABLE ——— */
+  .steak-block {
+    margin-bottom: 14px;
+  }
+  .steak-origin {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: rgba(245,237,224,0.85);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .steak-sub {
+    font-size: 10.5px;
+    color: rgba(245,237,224,0.5);
+    margin-bottom: 7px;
+    font-style: italic;
+    line-height: 1.4;
+  }
+  .steak-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 3px;
+    color: #f5ede0;
+  }
+  .steak-row-name { font-weight: 400; }
+  .steak-row-right {
+    font-weight: 700;
+    font-size: 12.5px;
+    color: #f5ede0;
+    white-space: nowrap;
+  }
+  .steak-row-right span {
+    font-weight: 300;
+    font-size: 11px;
+    color: rgba(245,237,224,0.6);
+    margin-left: 4px;
+  }
+
+  /* ——— DIVIDER ——— */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(245,237,224,0.2);
+    margin: 16px 0;
+  }
+
+  /* ——— INSET BOX (sets, tartare set, etc.) ——— */
+  .inset-box {
+    border: 1px solid rgba(245,237,224,0.25);
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .inset-title {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(245,237,224,0.8);
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  /* ——— PAGE BREAK / SECOND BOARD ——— */
+  .col-left  { }
+  .col-right { }
+
+  /* ——— FULL WIDTH SECTION ——— */
+  .full-section {
+    margin-top: 0;
+  }
+
+  /* sides grid */
+  .sides-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+  }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 760px) {
+    .two-col, .three-col, .sides-grid { grid-template-columns: 1fr; }
+    .board { padding: 24px 18px 28px; }
+    .logo-script { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════ BOARD 1: STEAKS ═══════════════════════════════ -->
+  <div class="board">
+    <div class="logo"><span class="logo-script">Meatologia</span></div>
+
+    <div class="section-title">Steaks</div>
+
+    <div class="three-col" style="margin-bottom:8px;">
+
+      <!-- ARGENTINA -->
+      <div class="steak-block">
+        <div class="steak-origin">Argentina</div>
+        <div class="steak-sub">Black Angus breed, wet-aged min. 8 weeks</div>
+        <div class="steak-row"><span class="steak-row-name">Rump</span><span class="steak-row-right">69,-<span>200 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">New York</span><span class="steak-row-right">99,-<span>250 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Rib Eye</span><span class="steak-row-right">119,-<span>250 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Filet Mignon</span><span class="steak-row-right">139,-<span>200 g</span></span></div>
+      </div>
+
+      <!-- USA -->
+      <div class="steak-block">
+        <div class="steak-origin">USA</div>
+        <div class="steak-sub">Black Angus, USDA Prime, wet-aged min. 8 weeks — Creekstone Farm, Arkansas City</div>
+        <div class="steak-row"><span class="steak-row-name">New York</span><span class="steak-row-right">59,-<span>100 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Rib Eye</span><span class="steak-row-right">69,-<span>100 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Filet Mignon</span><span class="steak-row-right">89,-<span>100 g</span></span></div>
+      </div>
+
+      <!-- JAPAN -->
+      <div class="steak-block">
+        <div class="steak-origin">Japan</div>
+        <div class="steak-sub">Black Wagyu, A5 class — Kagoshima prefecture</div>
+        <div class="steak-row"><span class="steak-row-name">Striploin</span><span class="steak-row-right">129,-<span>100 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Cuberoll</span><span class="steak-row-right">149,-<span>100 g</span></span></div>
+        <div class="steak-row"><span class="steak-row-name">Tenderloin</span><span class="steak-row-right">179,-<span>100 g</span></span></div>
+      </div>
+    </div>
+
+    <!-- Steak Sets -->
+    <div class="inset-box">
+      <div class="inset-title">Steak Sets</div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-name">Argentine Set</span>
+          <span class="item-dots"></span>
+          <span class="item-price">399,-</span>
+        </div>
+        <div class="item-desc">3 Argentine steaks approx. 700 g (Filet Mignon, Rib Eye, Rump) / 3 sides / 3 sauces</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-name">Rib Eye Set</span>
+          <span class="item-dots"></span>
+          <span class="item-price">699,-</span>
+        </div>
+        <div class="item-desc">3 Rib Eye steaks approx. 750 g (from Argentina, USA, Japan) / 3 sides / 3 sauces</div>
+      </div>
+      <div class="item">
+        <div class="item-header">
+          <span class="item-name">Filet Mignon Set</span>
+          <span class="item-dots"></span>
+          <span class="item-price">749,-</span>
+        </div>
+        <div class="item-desc">3 Filet Mignon steaks approx. 600 g (from Argentina, USA, Japan) / 3 sides / 3 sauces</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ BOARD 2: STREET FOOD + TARTARE + KIDS ═══════════════════════════════ -->
+  <div class="board">
+    <div class="logo"><span class="logo-script">Meatologia</span></div>
+
+    <div class="two-col">
+
+      <!-- LEFT: STREET FOOD -->
+      <div class="col-left">
+        <div class="section-title" style="font-size:13px;">Street Food</div>
+
+        <!-- Burgers -->
+        <div class="steak-origin" style="margin-bottom:6px;">Burgers</div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Classic Burger</span><span class="item-dots"></span><span class="item-price">45,-</span></div>
+          <div class="item-desc">beef / iceberg lettuce / tomato / onion / pickled cucumber / mayo / ketchup / brioche bun</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Cheese & Bacon Smash Burger</span><span class="item-dots"></span><span class="item-price">49,-</span></div>
+          <div class="item-desc">2× beef / 2× cheddar / bacon / iceberg lettuce / grilled onion / hot mayo / brioche bun</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Double Trouble Burger</span><span class="item-dots"></span><span class="item-price">59,-</span></div>
+          <div class="item-desc">beef / Meatologia pastrami / cheddar / sauerkraut / brown mustard / pickled cucumber / pickled onion / mayo / brioche bun</div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Sandwiches -->
+        <div class="steak-origin" style="margin-bottom:6px;">Sandwiches</div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Pastrami</span><span class="item-dots"></span><span class="item-price">59,-</span></div>
+          <div class="item-desc">Meatologia pastrami / sauerkraut / cheddar / pickled cucumber / baby spinach / hot mayo / brown mustard / pullman bread</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Pulled Beef</span><span class="item-dots"></span><span class="item-price">49,-</span></div>
+          <div class="item-desc">slow-roasted pulled beef / coleslaw / pickled cucumber / baby spinach / hot mayo / BBQ / pullman bread</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Hache</span><span class="item-dots"></span><span class="item-price">49,-</span></div>
+          <div class="item-desc">chopped beef / coleslaw / fries / cheddar / pickled cucumber / baby spinach / hot mayo / pullman bread</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Lamb Low & Slow</span><span class="item-dots"></span><span class="item-price">59,-</span></div>
+          <div class="item-desc">New Zealand leg of lamb / cipollini onions / roasted peppers / pickled cucumber / baby spinach / yogurt-mint sauce / hot mayo / pullman bread</div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- BBQ -->
+        <div class="steak-origin" style="margin-bottom:6px;">BBQ Low & Slow</div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Ribs Low & Slow</span><span class="item-dots"></span><span class="item-price">79,-</span></div>
+          <div class="item-desc">slow-roasted pork ribs / BBQ glaze / coleslaw / fries / choice of sauce</div>
+        </div>
+
+        <hr class="divider">
+
+        <!-- Loaded Fries -->
+        <div class="steak-origin" style="margin-bottom:6px;">Loaded Fries</div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Pastrami Loaded Fries</span><span class="item-dots"></span><span class="item-price">49,-</span></div>
+          <div class="item-desc">fries / Meatologia pastrami / cheddar / hot mayo / pickled onion / chives</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: TARTARE + KIDS -->
+      <div class="col-right">
+        <div class="section-title" style="font-size:13px;">Tartare</div>
+
+        <div class="item">
+          <div class="item-header"><span class="item-name">Classic Tartare</span><span class="item-dots"></span><span class="item-price">45,-</span></div>
+          <div class="item-desc">Argentine beef tenderloin / marinated bay bolete mushrooms / pickled cucumber / onion / olive oil / egg yolk / Worcestershire sauce / brown mustard / chives / bread</div>
+        </div>
+        <div class="item">
+          <div class="item-header">
+            <span class="item-name">'Nduja Tartare 🌶🌶</span><span class="item-dots"></span><span class="item-price">49,-</span>
+          </div>
+          <div class="item-desc">Argentine beef tenderloin / 'nduja / pickled cucumber / piri piri / Worcestershire sauce / brown mustard / potato crisps / chives / bread</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Truffle Tartare</span><span class="item-dots"></span><span class="item-price">47,-</span></div>
+          <div class="item-desc">Argentine beef tenderloin / pickled cucumber / pickled onion / chopped capers / brown mustard / egg yolk / chives / truffle aioli / truffle oil / bread</div>
+        </div>
+        <div class="inset-box" style="margin-top:8px; margin-bottom:16px;">
+          <div class="item">
+            <div class="item-header"><span class="item-name">Tartare Set</span><span class="item-dots"></span><span class="item-price">129,-</span></div>
+            <div class="item-desc">3 chosen tartares from our menu served on bread</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="font-size:13px;">For Kids</div>
+
+        <div class="item">
+          <div class="item-header"><span class="item-name">Burger Junior</span><span class="item-dots"></span><span class="item-price">35,-</span></div>
+          <div class="item-desc">beef / cheddar / iceberg lettuce / ketchup / brioche bun / fries</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Chicken Junior</span><span class="item-dots"></span><span class="item-price">35,-</span></div>
+          <div class="item-desc">grilled chicken tenderloins / romaine lettuce with vinaigrette / fries / ketchup</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Steak Junior</span><span class="item-dots"></span><span class="item-price">79,-</span></div>
+          <div class="item-desc">Argentine beef tenderloin 100 g / romaine lettuce with vinaigrette / fries / ketchup</div>
+        </div>
+
+        <div class="section-title" style="font-size:13px; margin-top:14px;">Dessert</div>
+        <div class="inset-box">
+          <div class="item">
+            <div class="item-name">Dessert of the Day</div>
+            <div class="item-desc" style="margin-top:4px;">Ask the staff what we are serving today.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ BOARD 3: LUNCH + SIDES ═══════════════════════════════ -->
+  <div class="board">
+    <div class="logo"><span class="logo-script">Meatologia</span></div>
+
+    <div class="two-col">
+
+      <!-- LUNCH -->
+      <div>
+        <div class="section-title" style="font-size:13px;">Lunch</div>
+        <div class="subtitle-note">Available on business days until 16:00</div>
+
+        <div class="item">
+          <div class="item-header"><span class="item-name">Rump Steak with Fries</span><span class="item-dots"></span><span class="item-price">59,-</span></div>
+          <div class="item-desc">Argentine rump steak / fries / romaine lettuce with vinaigrette</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Classic Burger with Fries</span><span class="item-dots"></span><span class="item-price">45,-</span></div>
+          <div class="item-desc">beef / iceberg lettuce / tomato / onion / pickled cucumber / mayo / ketchup / brioche bun / fries</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Pulled Beef Loaded Fries</span><span class="item-dots"></span><span class="item-price">39,-</span></div>
+          <div class="item-desc">slow-roasted pulled beef / fries / cheddar / chimichurri / pickled onion / chives</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Ribs Low & Slow</span><span class="item-dots"></span><span class="item-price">45,-</span></div>
+          <div class="item-desc">slow-roasted pork ribs / BBQ glaze / coleslaw / fries</div>
+        </div>
+        <div class="item">
+          <div class="item-header"><span class="item-name">Halloumi Caesar</span><span class="item-dots"></span><span class="item-price">45,-</span></div>
+          <div class="item-desc">halloumi / romaine lettuce / cherry tomatoes / pecorino / parmesan / Caesar sauce / croutons</div>
+        </div>
+      </div>
+
+      <!-- SIDES & EXTRAS -->
+      <div>
+        <div class="section-title" style="font-size:13px;">Sides & Extras</div>
+
+        <div class="sides-grid">
+          <div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Fries</span><span class="item-dots"></span><span class="item-price">12,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Sweet Potato Fries</span><span class="item-dots"></span><span class="item-price">17,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Mashed Potatoes</span><span class="item-dots"></span><span class="item-price">12,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Vinaigrette Salad with Nuts</span><span class="item-dots"></span><span class="item-price">15,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Coleslaw</span><span class="item-dots"></span><span class="item-price">15,-</span></div>
+            </div>
+          </div>
+          <div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Grilled Vegetables</span><span class="item-dots"></span><span class="item-price">17,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Buttery Spinach</span><span class="item-dots"></span><span class="item-price">17,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Green Beans & Wild Broccoli</span><span class="item-dots"></span><span class="item-price">17,-</span></div>
+            </div>
+            <div class="item">
+              <div class="item-header"><span class="item-name">Herb Butter</span><span class="item-dots"></span><span class="item-price">6,-</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset-box" style="margin-top:14px;">
+          <div class="inset-title">Sauces — 6,-</div>
+          <div class="item-desc" style="text-align:center; font-size:12.5px;">
+            chimichurri / BBQ / hot mayo / spicy / peppercorn / brown mustard
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
